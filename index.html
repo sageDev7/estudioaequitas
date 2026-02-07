@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio Jurídico Aequitas – Dra. Leticia M. Luque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#1e1f1a;--gold:#c3b689;--gold-light:#d4c19f;--gold-dark:#b3a47a;
+  --white:#fff;--off-white:#fafaf8;--gray:#555;--gray-light:#999
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;height:120px;display:flex;align-items:center;justify-content:center;padding:0 4rem;transition:background .3s,box-shadow .3s,height .3s;background:transparent}
+.navbar.scrolled{background:var(--black);box-shadow:0 2px 15px rgba(30,31,26,.4);height:90px}
+.nav-logo-img{height:70px;width:auto;left:calc(50% - 450px);position:absolute;opacity:0;transition:opacity .3s}
+.navbar.scrolled .nav-logo-img{opacity:1}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--white);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a:hover{color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;position:absolute;right:2rem}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(30,31,26,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mobile-nav.open{display:flex;opacity:1;pointer-events:auto}
+.mobile-nav a{color:var(--white);text-decoration:none;font-size:.95rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .3s}
+.mobile-nav a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;height:100vh;display:flex;align-items:center;padding:0 4rem;overflow:hidden;background:var(--black)}
+.hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80') center/cover no-repeat;filter:brightness(0.25);z-index:0}
+.hero-content{max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:2;text-align:center;color:var(--white);padding:120px 0 40px}
+.hero-logo{margin-bottom:3rem}
+.hero-logo img{width:220px;height:auto;filter:drop-shadow(0 8px 30px rgba(195,182,137,.3))}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:600;line-height:1.15;margin-bottom:1.5rem;letter-spacing:-.01em}
+.hero-title span{color:var(--gold)}
+.hero-subtitle{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:400;line-height:1.7;max-width:800px;margin:0 auto 3rem;color:rgba(255,255,255,.9)}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;padding:1.2rem 3rem;background:var(--gold);color:var(--black);text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .3s;border-radius:0}
+.hero-cta:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 10px 30px rgba(195,182,137,.4)}
+.hero-cta i{font-size:1.1rem}
+
+/* SECTION UTILS */
+.section{padding:6rem 4rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:600;color:var(--black);line-height:1.25;margin-bottom:1rem}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-subtitle{font-size:1.05rem;color:var(--gray);max-width:750px;margin:0 auto;line-height:1.7}
+
+/* SOBRE */
+.sobre{background:var(--off-white)}
+.sobre-content{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:400px 1fr;gap:5rem;align-items:start}
+.sobre-imagen{position:relative}
+.sobre-imagen-wrap{border-radius:0;overflow:hidden;box-shadow:0 15px 50px rgba(30,31,26,.15);position:relative}
+.sobre-imagen-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(30,31,26,.12) 100%)}
+.sobre-imagen-wrap img{width:100%;height:auto;display:block}
+.sobre-badge{position:absolute;bottom:-1.5rem;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);padding:1rem 2.2rem;border-radius:0;box-shadow:0 8px 25px rgba(195,182,137,.35);text-align:center;white-space:nowrap;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sobre-texto h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;color:var(--black);margin-bottom:1.5rem;line-height:1.3}
+.sobre-intro{font-size:1.15rem;color:var(--gold-dark);line-height:1.8;margin-bottom:2rem;font-weight:500}
+.sobre-text{font-size:.95rem;color:var(--gray);line-height:1.9;margin-bottom:1.3rem}
+.sobre-highlight{background:linear-gradient(135deg,rgba(195,182,137,.08) 0%,rgba(195,182,137,.12) 100%);padding:2rem;border-left:4px solid var(--gold);margin-top:2.5rem;border-radius:0}
+.sobre-highlight p{font-size:.95rem;color:var(--black);line-height:1.8;font-weight:500}
+
+/* SERVICIOS */
+.servicios{background:var(--white)}
+.servicios-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.servicio-card{background:var(--off-white);padding:2.5rem 2rem;border-radius:0;border:2px solid rgba(195,182,137,.15);transition:all .3s}
+.servicio-card:hover{transform:translateY(-5px);box-shadow:0 15px 45px rgba(30,31,26,.12);border-color:var(--gold)}
+.servicio-icon{width:60px;height:60px;background:var(--gold);color:var(--black);display:flex;align-items:center;justify-content:center;border-radius:0;font-size:1.5rem;margin-bottom:1.5rem}
+.servicio-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;color:var(--black);margin-bottom:1rem;line-height:1.3}
+.servicio-card p{font-size:.9rem;color:var(--gray);line-height:1.8}
+
+/* ESPECIALIDAD */
+.especialidad{position:relative;color:var(--white);overflow:hidden;background:var(--black)}
+.especialidad::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1436450412740-6b988f486c6b?w=1600&q=80') center/cover no-repeat;filter:brightness(0.25);z-index:0}
+.especialidad .section-header{position:relative;z-index:2}
+.especialidad .section-label{color:var(--gold)}
+.especialidad .section-title{color:var(--white)}
+.especialidad .section-title em{color:var(--gold)}
+.especialidad .section-subtitle{color:var(--white)}
+.especialidad-content{max-width:1000px;margin:0 auto;position:relative;z-index:2;background:rgba(195,182,137,.08);padding:3.5rem;border-radius:0;border:2px solid var(--gold);backdrop-filter:blur(10px)}
+.especialidad-content h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;color:var(--white);margin-bottom:2rem;text-align:center}
+.especialidad-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-bottom:2.5rem}
+.especialidad-item{background:rgba(0,0,0,.3);padding:1.8rem;border-radius:0;border-left:3px solid var(--gold)}
+.especialidad-item h4{font-size:1.1rem;font-weight:600;color:var(--gold);margin-bottom:.8rem}
+.especialidad-item p{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.7}
+.especialidad-note{text-align:center;padding-top:1.5rem;border-top:1px solid rgba(195,182,137,.3);font-size:.95rem;color:rgba(255,255,255,.9);font-style:italic}
+
+/* DIFERENCIA */
+.diferencia{background:var(--off-white)}
+.diferencia-items{max-width:950px;margin:0 auto;display:grid;gap:2rem}
+.diferencia-item{background:var(--white);padding:2.5rem 2.8rem;border-radius:0;border-left:5px solid var(--gold);box-shadow:0 8px 25px rgba(30,31,26,.08);transition:transform .3s}
+.diferencia-item:hover{transform:translateX(5px)}
+.diferencia-item h4{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--black);margin-bottom:1rem}
+.diferencia-item p{font-size:.95rem;color:var(--gray);line-height:1.8}
+
+/* FAQS */
+.faqs{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.faqs::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=1600&q=80') center/cover no-repeat;filter:brightness(0.15);z-index:0}
+.faqs .section-header{position:relative;z-index:2}
+.faqs .section-label{color:var(--gold)}
+.faqs .section-title{color:var(--white)}
+.faqs .section-title em{color:var(--gold)}
+.faqs .section-subtitle{color:rgba(255,255,255,.85)}
+.faqs-container{max-width:900px;margin:0 auto;position:relative;z-index:2}
+.faq-item{background:rgba(195,182,137,.08);border:2px solid rgba(195,182,137,.2);border-radius:0;margin-bottom:1.5rem;overflow:hidden;transition:all .3s}
+.faq-item:hover{border-color:var(--gold)}
+.faq-question{width:100%;padding:1.8rem 2rem;background:transparent;border:none;color:var(--white);font-size:1.1rem;font-weight:600;text-align:center;cursor:pointer;display:block;font-family:'Playfair Display',serif;transition:color .3s;position:relative}
+.faq-question:hover{color:var(--gold)}
+.faq-question i{font-size:1.2rem;color:var(--gold);transition:transform .3s;position:absolute;right:2rem;top:50%;transform:translateY(-50%)}
+.faq-item.active .faq-question i{transform:translateY(-50%) rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;text-align:center}
+.faq-item.active .faq-answer{max-height:500px;padding:0 2rem 1.8rem}
+.faq-answer p{font-size:.95rem;color:rgba(255,255,255,.85);line-height:1.8;margin:0}
+
+/* INSTAGRAM */
+.instagram{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.instagram::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600&q=80') center/cover no-repeat;filter:brightness(0.15);z-index:0}
+.instagram .section-header{position:relative;z-index:2}
+.instagram .section-label{color:var(--gold)}
+.instagram .section-title{color:var(--white)}
+.instagram .section-title em{color:var(--gold)}
+.instagram .section-subtitle{color:rgba(255,255,255,.85)}
+.instagram-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;position:relative;z-index:2}
+
+/* MAPA */
+.mapa{background:var(--white);color:var(--black);padding:0!important}
+.mapa .section-header{padding:6rem 4rem 3rem;text-align:center}
+.mapa .section-label{color:var(--gold)}
+.mapa .section-title{color:var(--black)}
+.mapa .section-title em{color:var(--gold)}
+.mapa .section-subtitle{color:var(--gray)}
+.mapa-container{width:100%;margin:0;padding:0;border-bottom:3px solid var(--gold)}
+.mapa-container iframe{width:100%;height:500px;border:none;display:block;margin:0;padding:0}
+/* CONTACTO */
+.contacto{background:var(--white)}
+.contacto-content{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.contacto-info h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;color:var(--black);margin-bottom:2rem}
+.contacto-item{display:flex;gap:1.5rem;margin-bottom:2rem;align-items:start}
+.contacto-icon{width:50px;height:50px;background:var(--gold);color:var(--black);display:flex;align-items:center;justify-content:center;border-radius:0;font-size:1.2rem;flex-shrink:0}
+.contacto-detail h4{font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.contacto-detail p{font-size:.95rem;color:var(--gray);line-height:1.6}
+.contacto-detail a{color:var(--black);text-decoration:none;transition:color .3s}
+.contacto-detail a:hover{color:var(--gold)}
+.contacto-form-wrap{background:var(--off-white);padding:3rem;border-radius:0;box-shadow:0 10px 35px rgba(30,31,26,.1)}
+.contacto-form-wrap h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;color:var(--black);margin-bottom:2rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--black);margin-bottom:.5rem;letter-spacing:.03em}
+.form-group input,.form-group textarea{width:100%;padding:.9rem 1rem;border:2px solid rgba(30,31,26,.15);background:var(--white);border-radius:0;font-size:.95rem;font-family:'Inter',sans-serif;transition:border-color .3s}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{background:var(--gold);color:var(--black);padding:1.1rem 2.5rem;border:none;border-radius:0;font-size:.9rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .3s;width:100%;display:flex;align-items:center;justify-content:center;gap:.8rem}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 20px rgba(195,182,137,.3)}
+.form-submit i{font-size:1.1rem}
+
+/* FOOTER */
+.footer{background:var(--black);color:var(--white);padding:4rem 4rem 2rem}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:3rem}
+.footer-brand img{width:180px;margin-bottom:1.5rem;}
+.footer-brand p{color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem}
+.footer-col h4{font-size:1.05rem;font-weight:700;margin-bottom:1.5rem;color:var(--gold);letter-spacing:.05em}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.9rem}
+.footer-col a{color:rgba(255,255,255,.8);text-decoration:none;transition:color .3s;font-size:.9rem}
+.footer-col a:hover{color:var(--gold)}
+.footer-social{display:flex;gap:1rem;margin-top:1.5rem}
+.footer-social a{width:42px;height:42px;background:rgba(195,182,137,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;border-radius:0;text-decoration:none;transition:all .3s;font-size:1.1rem}
+.footer-social a:hover{background:var(--gold);color:var(--black);transform:translateY(-3px)}
+.footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:.9rem}
+.footer-bottom a{color:var(--gold);text-decoration:none}
+
+/* WHATSAPP BTN */
+.whatsapp-btn{position:fixed;bottom:2rem;right:2rem;width:60px;height:60px;background:#25d366;color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;text-decoration:none;transition:all .3s}
+.whatsapp-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,.6)}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .navbar{padding:0 2rem}
+  .nav-links{gap:1.5rem}
+  .hero{padding:0 2rem}
+  .section{padding:4rem 2rem}
+  .sobre-content{grid-template-columns:1fr;gap:3rem}
+  .sobre-imagen{text-align:center}
+  .sobre-imagen-wrap{max-width:400px;margin:0 auto}
+  .servicios-grid{grid-template-columns:1fr}
+  .especialidad-grid{grid-template-columns:1fr}
+  .diferencia-items{max-width:600px}
+  .contacto-content{grid-template-columns:1fr;gap:3rem}
+  .footer-grid{grid-template-columns:1fr;gap:2rem;text-align:center}
+  .footer-social{justify-content:center}
+}
+@media (max-width:768px){
+  .navbar{height:70px;padding:0 1.5rem;justify-content:center}
+  .navbar.scrolled{height:70px}
+  .nav-logo-img{margin:0 auto;left:auto;position:relative;height:55px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:0 1.5rem;min-height:100vh;height:100vh}
+  .hero-content{padding:70px 0 40px}
+  .hero-logo img{width:180px}
+  .hero-title{font-size:clamp(2rem,8vw,2.8rem)}
+  .hero-subtitle{font-size:clamp(1rem,4vw,1.2rem)}
+  .section{padding:3rem 1.5rem}
+  .section-title{font-size:clamp(1.6rem,6vw,2.2rem)}
+  .sobre-texto{text-align:center}
+  .servicios-grid{max-width:500px;margin:0 auto}
+  .servicio-card{text-align:center}
+  .servicio-icon{margin:0 auto 1.5rem}
+  .especialidad-content{padding:2.5rem 2rem}
+  .diferencia-items{max-width:500px;margin:0 auto}
+  .faqs-container{max-width:500px}
+  .faq-question{font-size:1rem;padding:1.5rem}
+  .faq-item.active .faq-answer{padding:0 1.5rem 1.5rem}
+  .instagram-grid{grid-template-columns:1fr;max-width:540px}
+  .mapa .section-header{padding:3rem 1.5rem 2rem}
+  .mapa-container iframe{height:350px}
+  .contacto-content{text-align:center}
+  .contacto-item{flex-direction:column;align-items:center;text-align:center}
+  .contacto-form-wrap{padding:2rem 1.5rem}
+  .footer{padding:3rem 1.5rem 1.5rem;text-align:center}
+  .footer-grid{text-align:center}
+  .footer-brand img{margin:0 auto 1.5rem}
+  .footer-social{justify-content:center}
+  .whatsapp-btn{width:55px;height:55px;font-size:1.6rem}
+}
+@media (max-width:480px){
+  .navbar{padding:0 1rem}
+  .hamburger{right:1rem}
+  .hero{padding:0 1rem;min-height:100vh;height:100vh}
+  .hero-content{padding:70px 0 30px}
+  .hero-logo img{width:160px}
+  .section{padding:2.5rem 1rem}
+  .especialidad-content{padding:2rem 1.5rem}
+  .contacto-form-wrap{padding:1.5rem 1rem}
+  .footer{padding:2.5rem 1rem 1.5rem}
+  .whatsapp-btn{width:50px;height:50px;font-size:1.4rem;bottom:1.5rem;right:1.5rem}
+}
+@media (max-width:360px){
+  .hero{padding:0 .8rem}
+  .hero-logo img{width:140px}
+  .section{padding:2rem .8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <img src="./logo.png" alt="Estudio Jurídico Aequitas" class="nav-logo-img">
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre Mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#ciudadania">Ciudadanía</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#sobre" onclick="closeMobileNav()">Sobre Mí</a>
+  <a href="#servicios" onclick="closeMobileNav()">Servicios</a>
+  <a href="#ciudadania" onclick="closeMobileNav()">Ciudadanía</a>
+  <a href="#contacto" onclick="closeMobileNav()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="./logo.png" alt="Estudio Jurídico Aequitas">
+    </div>
+    <h1 class="hero-title">Estudio Jurídico <span>Aequitas</span></h1>
+    <p class="hero-subtitle">Especialistas en Ciudadanía Extranjera y Derecho de Familia. Asesoramiento legal integral con profesionalismo y dedicación en Posadas, Misiones.</p>
+    <a href="#contacto" class="hero-cta">
+      <i class="fas fa-balance-scale"></i>
+      Consultá tu caso
+    </a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section sobre" id="sobre">
+  <div class="section-header">
+    <div class="section-label">Sobre Mí</div>
+    <h2 class="section-title">Dra. <em>Leticia M. Luque</em></h2>
+  </div>
+  <div class="sobre-content">
+    <div class="sobre-imagen">
+      <div class="sobre-imagen-wrap">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80" alt="Dra. Leticia M. Luque">
+      </div>
+      <div class="sobre-badge">Especialista en Ciudadanías</div>
+    </div>
+    <div class="sobre-texto">
+      <h3>Abogada Mediadora</h3>
+      <p class="sobre-intro">Brindo asesoramiento jurídico integral con un enfoque personalizado y profesional, especializándome en trámites de ciudadanía extranjera y derecho de familia.</p>
+      <p class="sobre-text">Mi compromiso es acompañarte en cada etapa de tu proceso legal, desde la consulta inicial hasta la resolución definitiva de tu caso. Me especializo en ciudadanía española, italiana y argentina, así como en gestoría internacional.</p>
+      <p class="sobre-text">Trabajo con dedicación y transparencia para proteger tus derechos y alcanzar los mejores resultados en cada caso que represento.</p>
+      <div class="sobre-highlight">
+        <p>El estudio se destaca por su atención personalizada, profesionalismo y experiencia en trámites internacionales. Cada cliente recibe un seguimiento detallado y constante de su caso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section servicios" id="servicios">
+  <div class="section-header">
+    <div class="section-label">Áreas de Práctica</div>
+    <h2 class="section-title">Servicios <em>Jurídicos</em></h2>
+    <p class="section-subtitle">Asesoramiento legal especializado en diversas áreas del derecho</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-users"></i></div>
+      <h3>Derecho de Familia</h3>
+      <p>Alimentos entre cónyuges, regímenes de comunicación, divorcios, violencia familiar y protección de derechos en conflictos familiares.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-file-contract"></i></div>
+      <h3>Derecho Civil y Comercial</h3>
+      <p>Contratos, sucesiones, daños y perjuicios, responsabilidad civil y asesoramiento en cuestiones comerciales y empresariales.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-globe-americas"></i></div>
+      <h3>Gestoría Internacional</h3>
+      <p>Trámites consulares, gestión de documentación internacional, apostillas y legalizaciones para procesos en el exterior.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDAD CIUDADANIA -->
+<section class="section especialidad" id="ciudadania">
+  <div class="section-header">
+    <div class="section-label">Nuestra Especialidad</div>
+    <h2 class="section-title">Ciudadanía <em>Extranjera</em></h2>
+    <p class="section-subtitle">Te acompañamos en todo el proceso de obtención de tu ciudadanía</p>
+  </div>
+  <div class="especialidad-content">
+    <h3>Tramitamos Ciudadanías Española, Italiana y Argentina</h3>
+    <div class="especialidad-grid">
+      <div class="especialidad-item">
+        <h4>Ciudadanía Española</h4>
+        <p>Gestión completa de trámites para nietos, hijos mayores, cónyuges y otros casos. Control de carpetas y seguimiento de expedientes.</p>
+      </div>
+      <div class="especialidad-item">
+        <h4>Ciudadanía Italiana</h4>
+        <p>Asesoramiento y tramitación de ciudadanía italiana por descendencia. Preparación de documentación y gestión consular.</p>
+      </div>
+      <div class="especialidad-item">
+        <h4>Ciudadanía Argentina</h4>
+        <p>Trámites de naturalización, residencias y documentación para extranjeros que desean obtener la ciudadanía argentina.</p>
+      </div>
+      <div class="especialidad-item">
+        <h4>Gestión de Turnos</h4>
+        <p>Gestión y coordinación de turnos consulares en todo el país para agilizar tus trámites de ciudadanía.</p>
+      </div>
+    </div>
+    <div class="especialidad-note">
+      Cada caso es evaluado de manera personalizada para garantizar el mejor camino hacia tu ciudadanía.
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIA -->
+<section class="section diferencia" id="diferencia">
+  <div class="section-header">
+    <div class="section-label">Por qué elegirnos</div>
+    <h2 class="section-title">Compromiso y <em>Profesionalismo</em></h2>
+  </div>
+  <div class="diferencia-items">
+    <div class="diferencia-item">
+      <h4>Especialización en Ciudadanías</h4>
+      <p>Amplia experiencia en trámites de ciudadanía española, italiana y argentina. Conocemos cada detalle del proceso y te guiamos paso a paso.</p>
+    </div>
+    <div class="diferencia-item">
+      <h4>Atención Personalizada</h4>
+      <p>Cada cliente recibe un trato directo y cercano. Entendemos que cada caso es único y merece atención individualizada.</p>
+    </div>
+    <div class="diferencia-item">
+      <h4>Seguimiento Constante</h4>
+      <p>Mantenemos comunicación permanente sobre el estado de tu trámite. Estás informado en cada etapa del proceso.</p>
+    </div>
+    <div class="diferencia-item">
+      <h4>Experiencia Internacional</h4>
+      <p>Trabajamos con consulados y organismos internacionales. Dominamos los procedimientos y requisitos de cada jurisdicción.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQS -->
+<section class="section faqs" id="faqs">
+  <div class="section-header">
+    <div class="section-label">Preguntas Frecuentes</div>
+    <h2 class="section-title">Resolvé tus <em>Dudas</em></h2>
+    <p class="section-subtitle">Las consultas más comunes sobre trámites de ciudadanía y servicios legales</p>
+  </div>
+  <div class="faqs-container">
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Cuánto tiempo demora el trámite de ciudadanía española?
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        <p>El tiempo de tramitación varía según cada caso y el consulado correspondiente. En general, el proceso puede demorar entre 12 y 24 meses desde la presentación de la documentación completa. Te acompañamos en cada etapa y realizamos el seguimiento constante de tu expediente.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Qué documentación necesito para iniciar el trámite?
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        <p>La documentación varía según el tipo de ciudadanía que solicites. Generalmente incluye partidas de nacimiento, matrimonio, defunción (según corresponda), DNI, pasaporte, certificados de antecedentes penales y otros documentos específicos. Te asesoramos personalmente sobre los requisitos de tu caso particular.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Puedo tramitar la ciudadanía si vivo en otra provincia?
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Sí, trabajamos con clientes de todo el país. Realizamos la gestión de manera 100% online y coordinamos los trámites consulares según tu ubicación. Nos encargamos de gestionar turnos y documentación necesaria sin importar dónde te encuentres.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Cuál es el costo de los servicios?
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Los honorarios varían según la complejidad del caso y el tipo de trámite. Ofrecemos una consulta inicial gratuita donde evaluamos tu situación y te brindamos un presupuesto personalizado. Trabajamos con total transparencia y sin costos ocultos.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        ¿Qué pasa si mi trámite es rechazado?
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        <p>Trabajamos con máximo profesionalismo para minimizar riesgos de rechazo. Revisamos exhaustivamente toda la documentación antes de presentarla. En caso de observaciones o rechazos, te asesoramos sobre los pasos a seguir y las alternativas disponibles para tu caso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section instagram" id="instagram">
+  <div class="section-header">
+    <div class="section-label">Síguenos</div>
+    <h2 class="section-title">Últimas <em>Publicaciones</em></h2>
+    <p class="section-subtitle">Mantente informado con contenido legal y novedades en ciudadanía</p>
+  </div>
+  <div class="instagram-grid">
+    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DLJWBcXA-OB/?utm_source=ig_embed&utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DLJWBcXA-OB/?utm_source=ig_embed&utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DLJWBcXA-OB/?utm_source=ig_embed&utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por Abogada Luque Leticia (@estudio.aequitas)</a></p></div></blockquote>
+
+    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DIxNELfghby/?utm_source=ig_embed&utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DIxNELfghby/?utm_source=ig_embed&utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DIxNELfghby/?utm_source=ig_embed&utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por Abogada Luque Leticia (@estudio.aequitas)</a></p></div></blockquote>
+
+    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DHzHSp4h2_v/?utm_source=ig_embed&utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DHzHSp4h2_v/?utm_source=ig_embed&utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DHzHSp4h2_v/?utm_source=ig_embed&utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por Abogada Luque Leticia (@estudio.aequitas)</a></p></div></blockquote>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="section mapa" id="ubicacion">
+  <div class="section-header">
+    <div class="section-label">Ubicación</div>
+    <h2 class="section-title">Dónde <em>Encontrarnos</em></h2>
+    <p class="section-subtitle">Visitanos en nuestro estudio en Posadas, Misiones</p>
+  </div>
+  <div class="mapa-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3539.8817440871686!2d-55.89767782465143!3d-27.465914576350467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9457be7cfff24567%3A0xf9b5b0e1e5b5b0e1!2sLos%20Claveles%2010817%2C%20N3300%20Posadas%2C%20Misiones!5e0!3m2!1ses-419!2sar!4v1234567890123!5m2!1ses-419!2sar" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section contacto" id="contacto">
+  <div class="section-header">
+    <div class="section-label">Contacto</div>
+    <h2 class="section-title">Consultá <em>tu Caso</em></h2>
+  </div>
+  <div class="contacto-content">
+    <div class="contacto-info">
+      <h3>Información de Contacto</h3>
+      <div class="contacto-item">
+        <div class="contacto-icon"><i class="fas fa-phone"></i></div>
+        <div class="contacto-detail">
+          <h4>Teléfono</h4>
+          <p><a href="https://wa.me/5493764131352" target="_blank">+54 9 3764 131352</a></p>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contacto-detail">
+          <h4>Email</h4>
+          <p><a href="mailto:leticiamluque@gmail.com">leticiamluque@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contacto-detail">
+          <h4>Ubicación</h4>
+          <p>Los Claveles 10817<br>Posadas, Misiones N3300</p>
+        </div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon"><i class="fab fa-instagram"></i></div>
+        <div class="contacto-detail">
+          <h4>Instagram</h4>
+          <p><a href="https://instagram.com/estudio.aequitas" target="_blank">@estudio.aequitas</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-form-wrap">
+      <h3>Envianos tu Consulta</h3>
+      <form id="contactForm" class="contacto-form">
+        <div class="form-group">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" name="telefono" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+        </div>
+        <div class="form-group">
+          <label for="asunto">Asunto *</label>
+          <input type="text" id="asunto" name="asunto" required>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" required></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          <i class="fab fa-whatsapp"></i>
+          Enviar consulta por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="./logo.png" alt="Estudio Jurídico Aequitas">
+      <p>Estudio jurídico especializado en ciudadanía extranjera y derecho de familia. Atención personalizada y profesional en Posadas, Misiones.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/estudio.aequitas" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493764131352" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:leticiamluque@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="#sobre">Sobre Mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#ciudadania">Ciudadanía</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/5493764131352" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:leticiamluque@gmail.com">Email</a></li>
+        <li><a href="https://instagram.com/estudio.aequitas" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Estudio Jurídico Aequitas · Dra. Leticia M. Luque<br>Desarrollado por <a href="https://instagram.com/sageedev" target="_blank">@sageedev</a></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/5493764131352" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50)});
+const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileNav.classList.toggle('open')});
+function closeMobileNav(){hamburger.classList.remove('active');mobileNav.classList.remove('open')}
+document.querySelectorAll('.mobile-nav a').forEach(link=>{link.addEventListener('click',closeMobileNav)});
+
+// Form handling
+const form=document.getElementById('contactForm');
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const nombre=document.getElementById('nombre').value;
+  const telefono=document.getElementById('telefono').value;
+  const email=document.getElementById('email').value;
+  const asunto=document.getElementById('asunto').value;
+  const mensaje=document.getElementById('mensaje').value;
+  
+  let whatsappMsg=`Hola! Mi nombre es ${nombre}.
+
+📋 *Consulta:*
+*Asunto:* ${asunto}
+*Mensaje:* ${mensaje}
+
+📞 *Datos de contacto:*
+Teléfono: ${telefono}`;
+
+  if(email){
+    whatsappMsg+=`
+Email: ${email}`;
+  }
+
+  const whatsappNumber='5493764131352';
+  const url=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMsg)}`;
+  window.open(url,'_blank');
+});
+
+// FAQs accordion
+document.querySelectorAll('.faq-question').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const faqItem=button.parentElement;
+    const wasActive=faqItem.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(item=>item.classList.remove('active'));
+    if(!wasActive)faqItem.classList.add('active');
+  });
+});
+});
+</script>
+<script async defer src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
